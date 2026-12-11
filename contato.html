@@ -4,6 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contato &amp; Localização | Viana &amp; Alencar Advogados Associados</title>
+  <meta name="description" content="Entre em contato com a sede na Av. Brigadeiro Faria Lima, São Paulo, ou solicite triagem jurídica por telefone, e-mail, formulário ou WhatsApp." />
+  <meta name="theme-color" content="#0F172A" />
+
+  <!-- Open Graph / Compartilhamento -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Viana &amp; Alencar Advogados" />
+  <meta property="og:url" content="https://demo-advocacia-institucional.vercel.app/contato.html" />
+  <meta property="og:title" content="Contato &amp; Localização | Viana &amp; Alencar Advogados Associados" />
+  <meta property="og:description" content="Fale com nossa recepção na Faria Lima ou formalize sua consulta jurídica por videoconferência, e-mail ou WhatsApp." />
+  <meta property="og:image" content="https://demo-advocacia-institucional.vercel.app/og-cover.jpg" />
+  <meta property="og:image:secure_url" content="https://demo-advocacia-institucional.vercel.app/og-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Contato &amp; Localização | Viana &amp; Alencar Advogados Associados" />
+  <meta name="twitter:description" content="Fale com nossa recepção na Faria Lima ou formalize sua consulta jurídica por videoconferência, e-mail ou WhatsApp." />
+  <meta name="twitter:image" content="https://demo-advocacia-institucional.vercel.app/og-cover.jpg" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23B8924A' stroke-opacity='0.65' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23B8924A' font-family='Georgia, serif' font-size='22' font-weight='bold'%3EV%26A%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -111,7 +130,7 @@
         <span class="text-[11px] font-bold uppercase tracking-widest text-[#B8924A]">Atendimento Rápido</span>
         <h2 class="font-serif-display text-2xl font-medium mt-1">WhatsApp Corporativo</h2>
         <p class="text-sm text-slate-600 mt-1">Para confirmações de agenda, envio de localização ou triagem rápida.</p>
-        <a href="https://wa.me/5511999990000" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#0F172A] hover:text-[#B8924A]">
+        <a href="https://wa.me/5511999990000?text=Ol%C3%A1%2C%20recep%C3%A7%C3%A3o%20da%20Viana%20%26%20Alencar%20Advogados.%20Gostaria%20de%20solicitar%20um%20atendimento%20jur%C3%ADdico." target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#0F172A] hover:text-[#B8924A]">
           <i class="fa-brands fa-whatsapp text-[#B8924A] text-base"></i> (11) 99999-0000
         </a>
       </div>
@@ -161,9 +180,15 @@
           </div>
         </form>
 
-        <div id="pc-feedback" class="hidden mt-6 p-5 rounded-lg bg-[#EFECE6] border border-[#B8924A]/30">
-          <p class="font-semibold text-[#0F172A] text-sm"><i class="fa-solid fa-circle-check text-[#B8924A] mr-2"></i>Mensagem registrada com sucesso! Protocolo <span id="pc-proto">VA-0000</span>.</p>
-          <p class="text-xs text-slate-600 mt-1">Nossa recepção jurídica analisará sua solicitação e responderá pelo canal escolhido.</p>
+        <div id="pc-feedback" class="hidden mt-6 p-5 rounded-lg bg-[#EFECE6] border border-[#B8924A]/30 space-y-3">
+          <div>
+            <p class="font-semibold text-[#0F172A] text-sm"><i class="fa-solid fa-circle-check text-[#B8924A] mr-2"></i>Mensagem registrada com sucesso! Protocolo <span id="pc-proto">VA-0000</span>.</p>
+            <p class="text-xs text-slate-600 mt-1">Nossa recepção jurídica analisará sua solicitação e responderá pelo canal escolhido.</p>
+          </div>
+          <a id="pc-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-bronze !py-2.5 !px-4 !text-xs">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>Enviar protocolo também via WhatsApp</span>
+          </a>
         </div>
       </div>
     </div>
@@ -214,7 +239,7 @@
 
   <!-- MODAL GLOBAL -->
   <div id="consult-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="consult-modal-title">
-    <div class="modal-panel p-6 sm:p-8">
+    <div data-lenis-prevent class="modal-panel p-6 sm:p-8">
       <div id="consult-form-view">
         <div class="flex items-start justify-between gap-4 pb-5 border-b border-[#0F172A]/10">
           <div>
@@ -252,6 +277,7 @@
               <option value="Trabalhista Estratégico">Trabalhista Estratégico</option>
               <option value="Digital & LGPD">Direito Digital &amp; LGPD</option>
               <option value="Patrimonial & Imobiliário">Patrimonial &amp; Imobiliário</option>
+              <option value="Outra Demanda">Outra Demanda</option>
             </select>
           </div>
           <textarea id="consult-notes" rows="3" placeholder="Resumo da demanda..." class="w-full px-3.5 py-2.5 rounded-md border border-[#0F172A]/15 text-sm"></textarea>
@@ -279,10 +305,30 @@
       const form = document.getElementById('page-contact-form');
       const feedback = document.getElementById('pc-feedback');
       const protoEl = document.getElementById('pc-proto');
+      const waLink = document.getElementById('pc-wa-link');
       if (form && feedback) {
         form.addEventListener('submit', (e) => {
           e.preventDefault();
-          if (protoEl) protoEl.textContent = 'VA-' + Math.floor(100000 + Math.random() * 900000);
+          const protocolo = 'VA-' + Math.floor(100000 + Math.random() * 900000);
+          const nome = document.getElementById('pc-name')?.value.trim() || 'Cliente';
+          const telefone = document.getElementById('pc-phone')?.value.trim() || '';
+          const email = document.getElementById('pc-email')?.value.trim() || '';
+          const formato = document.getElementById('pc-format')?.value || '';
+          const assunto = document.getElementById('pc-msg')?.value.trim() || '';
+
+          if (protoEl) protoEl.textContent = protocolo;
+          if (waLink && typeof FIRM_CONFIG !== 'undefined') {
+            const msg = [
+              `Olá, recepção da ${FIRM_CONFIG.fullName}.`,
+              `Enviei uma triagem pelo formulário de contato (Protocolo ${protocolo}):`,
+              `• Nome: ${nome}`,
+              telefone ? `• Telefone: ${telefone}` : '',
+              email ? `• E-mail: ${email}` : '',
+              formato ? `• Formato: ${formato}` : '',
+              assunto ? `• Assunto: ${assunto}` : ''
+            ].filter(Boolean).join('\n');
+            waLink.href = `https://wa.me/${FIRM_CONFIG.whatsappRaw}?text=${encodeURIComponent(msg)}`;
+          }
           feedback.classList.remove('hidden');
           form.reset();
         });

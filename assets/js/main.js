@@ -16,6 +16,18 @@ const FIRM_CONFIG = {
   address: 'Av. Brigadeiro Faria Lima, 3.477 — 14º andar, Itaim Bibi, São Paulo - SP'
 };
 
+let lenisInstance = null;
+
+window.lockPageScroll = function() {
+  document.body.classList.add('no-scroll');
+  if (lenisInstance) lenisInstance.stop();
+};
+
+window.unlockPageScroll = function() {
+  document.body.classList.remove('no-scroll');
+  if (lenisInstance) lenisInstance.start();
+};
+
 document.addEventListener('DOMContentLoaded', () => {
   initHeaderScroll();
   initActiveNavLink();
@@ -56,7 +68,8 @@ function initHeaderScroll() {
    2. Active Navigation Highlight
    -------------------------------------------------------------------------- */
 function initActiveNavLink() {
-  const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+  const rawSegment = window.location.pathname.split('/').pop() || 'index.html';
+  const currentFile = rawSegment.includes('.') ? rawSegment : `${rawSegment}.html`;
   document.querySelectorAll('[data-nav-page]').forEach(link => {
     if (link.dataset.navPage === currentFile) {
       link.classList.add('active');
@@ -78,14 +91,14 @@ function initMobileDrawer() {
   const openDrawer = () => {
     drawer.classList.add('open');
     backdrop.classList.add('open');
-    document.body.classList.add('no-scroll');
+    window.lockPageScroll();
     openBtn.setAttribute('aria-expanded', 'true');
   };
 
   const closeDrawer = () => {
     drawer.classList.remove('open');
     backdrop.classList.remove('open');
-    document.body.classList.remove('no-scroll');
+    window.unlockPageScroll();
     openBtn.setAttribute('aria-expanded', 'false');
   };
 
@@ -121,22 +134,35 @@ function initConsultationModal() {
   const periodInput = document.getElementById('consult-period');
   const areaSelect = document.getElementById('consult-area');
 
+  const resetPillsToDefault = () => {
+    const formatPills = modal.querySelectorAll('[data-format-pill]');
+    formatPills.forEach((p, idx) => p.classList.toggle('active', idx === 0));
+    if (formatInput && formatPills[0]) formatInput.value = formatPills[0].dataset.formatPill;
+
+    const periodPills = modal.querySelectorAll('[data-period-pill]');
+    periodPills.forEach((p, idx) => p.classList.toggle('active', idx === 0));
+    if (periodInput && periodPills[0]) periodInput.value = periodPills[0].dataset.periodPill;
+  };
+
   const openModal = (presetArea) => {
     if (presetArea && areaSelect) {
-      areaSelect.value = presetArea;
+      const hasOption = Array.from(areaSelect.options).some(opt => opt.value === presetArea);
+      if (hasOption) areaSelect.value = presetArea;
     }
     if (formView && successView) {
       formView.classList.remove('hidden');
       successView.classList.add('hidden');
     }
     modal.classList.add('open');
-    document.body.classList.add('no-scroll');
+    window.lockPageScroll();
   };
 
   const closeModal = () => {
     modal.classList.remove('open');
-    document.body.classList.remove('no-scroll');
+    window.unlockPageScroll();
   };
+
+  window.openConsultModal = openModal;
 
   document.querySelectorAll('[data-open-consult]').forEach(trigger => {
     trigger.addEventListener('click', (e) => {
@@ -220,6 +246,7 @@ function initConsultationModal() {
       formView.classList.add('hidden');
       successView.classList.remove('hidden');
       form.reset();
+      resetPillsToDefault();
     });
   }
 }
@@ -230,20 +257,20 @@ function initConsultationModal() {
 function initSmoothScrollAndAnimations() {
   // Lenis Smooth Scroll (graceful check)
   if (typeof Lenis !== 'undefined') {
-    const lenis = new Lenis({
+    lenisInstance = new Lenis({
       duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true
     });
 
     function raf(time) {
-      lenis.raf(time);
+      lenisInstance.raf(time);
       requestAnimationFrame(raf);
     }
     requestAnimationFrame(raf);
 
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-      lenis.on('scroll', ScrollTrigger.update);
+      lenisInstance.on('scroll', ScrollTrigger.update);
     }
   }
 
@@ -352,10 +379,27 @@ function initCounters() {
    7. Clipboard & Toast Helper (Used across Contact & Footer)
    -------------------------------------------------------------------------- */
 window.copyToClipboard = function(text, label = 'Copiado para a área de transferência!') {
+  const fallbackCopy = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(ok ? label : `Copie manualmente: ${text}`);
+    } catch (_) {
+      showToast(`Copie manualmente: ${text}`);
+    }
+  };
+
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => showToast(label));
+    navigator.clipboard.writeText(text).then(() => showToast(label)).catch(fallbackCopy);
   } else {
-    showToast(label);
+    fallbackCopy();
   }
 };
 
@@ -367,7 +411,13 @@ window.showToast = function(message) {
     toast.className = 'toast-banner';
     document.body.appendChild(toast);
   }
-  toast.innerHTML = `<i class="fa-solid fa-check text-[#B8924A]"></i><span>${message}</span>`;
+  toast.innerHTML = '';
+  const icon = document.createElement('i');
+  icon.className = 'fa-solid fa-check text-[#B8924A]';
+  const span = document.createElement('span');
+  span.textContent = message;
+  toast.appendChild(icon);
+  toast.appendChild(span);
   toast.classList.add('show');
   clearTimeout(window.__toastTimer);
   window.__toastTimer = setTimeout(() => {
